@@ -1,202 +1,362 @@
 <!DOCTYPE html>
-<html>
+<html lang="ms">
 <head>
-  <title>BM Learning Login</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>BM Reading Assessment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f2f6ff;
-      text-align: center;
-      padding: 30px;
-      margin: 0;
-    }
-
-    .box {
-      background: white;
-      padding: 25px;
-      border-radius: 18px;
-      width: 90%;
-      max-width: 420px;
-      margin: auto;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
-    }
-
-    h1 {
-      color: #1f4e79;
-      font-size: 26px;
-    }
-
-    .subtitle {
-      color: #555;
-      font-size: 16px;
-      margin-bottom: 20px;
-    }
-
-    input {
-      width: 90%;
-      padding: 14px;
-      margin: 10px 0;
-      border-radius: 10px;
-      border: 1px solid #bbb;
-      font-size: 20px;
-      text-align: center;
-    }
-
-    button {
-      width: 92%;
-      padding: 14px;
-      background: #2e86de;
-      color: white;
-      border: none;
-      border-radius: 12px;
-      font-size: 20px;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-
-    .continue {
-      background: #28a745;
-    }
-
-    .error {
-      color: red;
-      font-weight: bold;
-      margin-top: 15px;
-    }
-
-    .success {
-      color: green;
-      font-weight: bold;
-      margin-top: 15px;
-      font-size: 18px;
-    }
-
-    .note {
-      font-size: 13px;
-      color: #777;
-      margin-top: 20px;
-    }
-  </style>
+<style>
+body{
+  font-family:Arial,sans-serif;
+  background:#eef4ff;
+  padding:20px;
+}
+.box{
+  max-width:520px;
+  margin:auto;
+  background:white;
+  padding:22px;
+  border-radius:18px;
+  box-shadow:0 4px 15px rgba(0,0,0,.15);
+}
+h1{
+  text-align:center;
+  color:#1d4ed8;
+}
+label{
+  font-weight:bold;
+  margin-top:12px;
+  display:block;
+}
+input,select{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:16px;
+  box-sizing:border-box;
+}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:0;
+  border-radius:12px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.submit{background:#2563eb;color:white;}
+.backup{background:#f59e0b;color:white;display:none;}
+.emergency{background:#dc2626;color:white;display:none;}
+.msg{
+  margin-top:15px;
+  padding:12px;
+  border-radius:10px;
+  text-align:center;
+  font-weight:bold;
+  display:none;
+}
+.ok{background:#dcfce7;color:#166534;}
+.warn{background:#fef3c7;color:#92400e;}
+.bad{background:#fee2e2;color:#991b1b;}
+.small{
+  font-size:13px;
+  color:#555;
+  text-align:center;
+  margin-top:10px;
+}
+</style>
 </head>
 
 <body>
 
 <div class="box">
-  <h1>📚 BM Learning App</h1>
-  <div class="subtitle">SJKC Pin Hwa 1</div>
+  <h1>BM Reading Assessment</h1>
 
-  <input type="text" id="pin" placeholder="Masukkan PIN Murid" maxlength="4">
+  <label>PIN Murid</label>
+  <input id="pin" placeholder="Contoh: 1234">
 
-  <button onclick="checkPIN()">Semak PIN</button>
+  <label>Nama Murid</label>
+  <input id="nama" placeholder="Nama murid">
 
-  <div id="result"></div>
+  <label>Kelas</label>
+  <input id="kelas" placeholder="Contoh: 1P">
 
-  <button id="continueBtn" class="continue" onclick="goToForm()" style="display:none;">
-    Teruskan ke Latihan
+  <label>Unit</label>
+  <select id="unit">
+    <option value="">-- Pilih Unit --</option>
+    <option>Unit 1</option>
+    <option>Unit 2</option>
+    <option>Unit 3</option>
+    <option>Unit 4</option>
+    <option>Unit 5</option>
+  </select>
+
+  <label>Kod Kemahiran</label>
+  <select id="kodKemahiran">
+    <option value="">-- Pilih Kod Kemahiran --</option>
+    <option>K1</option>
+    <option>K2</option>
+    <option>K3</option>
+    <option>K4</option>
+    <option>K5</option>
+  </select>
+
+  <label>Nama Kemahiran</label>
+  <select id="namaKemahiran">
+    <option value="">-- Pilih Nama Kemahiran --</option>
+    <option>Huruf Vokal</option>
+    <option>Suku Kata</option>
+    <option>Perkataan</option>
+    <option>Frasa</option>
+    <option>Ayat Mudah</option>
+  </select>
+
+  <label>Score</label>
+  <input id="score" type="number" placeholder="Contoh: 4">
+
+  <label>Total</label>
+  <input id="total" type="number" value="5">
+
+  <label>Vocaroo Link</label>
+  <input id="vocaroo" placeholder="Paste link Vocaroo di sini">
+
+  <button class="submit" onclick="submitResult()">Hantar Markah</button>
+
+  <button id="backupBtn" class="backup" onclick="resendResult()">
+    Hantar Semula Markah
   </button>
 
-  <div class="note">
-    Masukkan PIN murid. Sistem akan semak nama murid dahulu.
+  <button id="emergencyBtn" class="emergency" onclick="openBackupForm()">
+    Buka Google Form Backup
+  </button>
+
+  <div id="message" class="msg"></div>
+
+  <div class="small">
+    Jika nama tidak muncul dalam senarai cikgu, klik “Hantar Semula Markah”.
   </div>
 </div>
 
+<iframe name="hidden_iframe" style="display:none;"></iframe>
+
 <script>
-var students = {
-  "1001": {name: "Hazel Tan Wei En", class: "1P"},
-  "1002": {name: "Lim Chen Yu", class: "1P"},
-  "1003": {name: "Clarissa Lim Yun Xi", class: "1P"},
-  "1004": {name: "Mc Kenzie Esper Lau", class: "1P"},
-  "1005": {name: "Gevin Chan", class: "1P"},
-  "1006": {name: "Jay Ng Peng Yu", class: "1P"},
-  "1007": {name: "Tan Sue Ning", class: "1P"},
-  "1008": {name: "Lim Yuan Cheng", class: "1P"},
-  "1009": {name: "Lim Jia Shuen", class: "1P"},
-  "1010": {name: "Yong Jia Ying", class: "1P"},
-  "1011": {name: "Tan Kah Wei Kristian", class: "1P"},
-  "1012": {name: "Emma Ang Jia Xin", class: "1P"},
-  "1013": {name: "Lim Qi Xuan", class: "1P"},
-  "1014": {name: "Toa Chen Hong", class: "1P"},
-  "1015": {name: "Landen Saw Shinrui", class: "1P"},
-  "1016": {name: "Cassandra Lim Yun Xin", class: "1P"},
-  "1017": {name: "Joelle Chua Kher Xin", class: "1P"},
-  "1018": {name: "Kee Wei Jie", class: "1P"},
-  "1019": {name: "Osmond Lee Long Zed", class: "1P"},
-  "1020": {name: "Tan Yee Wen", class: "1P"},
-  "1021": {name: "Low Zhi Yu", class: "1P"},
-  "1022": {name: "Ang Kai Xin", class: "1P"},
-  "1023": {name: "Jai Rudrashan Devendran", class: "1P"},
-  "1024": {name: "Chua Ee Chen", class: "1P"},
-  "1025": {name: "Andie Phua", class: "1P"}
+/*************************************************
+ * YOUR GOOGLE FORM SETTINGS
+ *************************************************/
+
+const GOOGLE_FORM_ACTION =
+"https://docs.google.com/forms/d/e/1FAIpQLSclRTb7qu_zCWncXfr96BFU_BSXJDhiDwBFo8yq462Ge3uIHQ/formResponse";
+
+const GOOGLE_FORM_VIEW =
+"https://docs.google.com/forms/d/e/1FAIpQLSclRTb7qu_zCWncXfr96BFU_BSXJDhiDwBFo8yq462Ge3uIHQ/viewform";
+
+const ENTRY = {
+  pin: "entry.778747532",
+  kodSekolah: "entry.1805351743",
+  nama: "entry.1092728077",
+  kelas: "entry.1314632048",
+  score: "entry.776686397",
+  total: "entry.1798402421",
+  percentage: "entry.836687957",
+  status: "entry.1559204106",
+  vocaroo: "entry.494914330",
+  masa: "entry.174364908",
+  unit: "entry.1145985719",
+  kodKemahiran: "entry.1936478213",
+  namaKemahiran: "entry.47186875"
 };
 
-var SCHOOL_CODE = "PH1";
+const KOD_SEKOLAH = "PH1";
 
-var GOOGLE_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSclRTb7qu_zCWncXfr96BFU_BSXJDhiDwBFo8yq462Ge3uIHQ/viewform";
+/*************************************************
+ * SYSTEM CODE
+ *************************************************/
 
-var PIN_ENTRY_ID = "entry.778747532";
-var SCHOOL_ENTRY_ID = "entry.1805351743";
-var NAME_ENTRY_ID = "entry.1092728077";
-var CLASS_ENTRY_ID = "entry.1314632048";
+let lastData = null;
+let resendCount = 0;
 
-var currentPIN = "";
-
-function checkPIN() {
-  var pin = document.getElementById("pin").value.trim();
-  var result = document.getElementById("result");
-  var continueBtn = document.getElementById("continueBtn");
-
-  result.innerHTML = "";
-  continueBtn.style.display = "none";
-  currentPIN = "";
-
-  if (pin === "") {
-    result.innerHTML = "<div class='error'>Sila masukkan PIN murid.</div>";
-    return;
-  }
-
-  if (pin.length !== 4 || isNaN(pin)) {
-    result.innerHTML = "<div class='error'>PIN mesti 4 nombor.</div>";
-    return;
-  }
-
-  if (!students[pin]) {
-    result.innerHTML = "<div class='error'>PIN tidak dijumpai.</div>";
-    return;
-  }
-
-  currentPIN = pin;
-
-  result.innerHTML =
-    "<div class='success'>✅ Nama Murid:<br>" +
-    students[pin].name +
-    "<br>Kelas: " +
-    students[pin].class +
-    "</div>";
-
-  continueBtn.style.display = "inline-block";
+function showMessage(text,type){
+  const msg=document.getElementById("message");
+  msg.innerText=text;
+  msg.className="msg "+type;
+  msg.style.display="block";
 }
 
-function goToForm() {
-  var student = students[currentPIN];
+function getData(){
+  const pin=document.getElementById("pin").value.trim();
+  const nama=document.getElementById("nama").value.trim();
+  const kelas=document.getElementById("kelas").value.trim();
+  const unit=document.getElementById("unit").value.trim();
+  const kodKemahiran=document.getElementById("kodKemahiran").value.trim();
+  const namaKemahiran=document.getElementById("namaKemahiran").value.trim();
+  const score=document.getElementById("score").value.trim();
+  const total=document.getElementById("total").value.trim();
+  const vocaroo=document.getElementById("vocaroo").value.trim();
 
-  var finalURL =
-    GOOGLE_FORM_URL +
-    "?" + PIN_ENTRY_ID + "=" + encodeURIComponent(currentPIN) +
-    "&" + SCHOOL_ENTRY_ID + "=" + encodeURIComponent(SCHOOL_CODE) +
-    "&" + NAME_ENTRY_ID + "=" + encodeURIComponent(student.name) +
-    "&" + CLASS_ENTRY_ID + "=" + encodeURIComponent(student.class);
+  if(!pin||!nama||!kelas||!unit||!kodKemahiran||!namaKemahiran||!score||!total||!vocaroo){
+    showMessage("Sila lengkapkan semua maklumat.","bad");
+    return null;
+  }
 
-  window.location.href = finalURL;
+  const scoreNum=Number(score);
+  const totalNum=Number(total);
+
+  if(isNaN(scoreNum)||isNaN(totalNum)||totalNum<=0){
+    showMessage("Score / Total tidak betul.","bad");
+    return null;
+  }
+
+  const percentage=Math.round((scoreNum/totalNum)*100);
+  let status="BELUM MENGUASAI";
+
+  if(percentage>=80){
+    status="BERJAYA";
+  }else if(percentage>=50){
+    status="HAMPIR BERJAYA";
+  }
+
+  return{
+    pin,
+    kodSekolah:KOD_SEKOLAH,
+    nama,
+    kelas,
+    score,
+    total,
+    percentage,
+    status,
+    vocaroo,
+    masa:new Date().toLocaleString("ms-MY"),
+    unit,
+    kodKemahiran,
+    namaKemahiran
+  };
 }
 
-document.getElementById("pin").addEventListener("keypress", function(event) {
-  if (event.key === "Enter") {
-    checkPIN();
+function addInput(form,name,value){
+  const input=document.createElement("input");
+  input.name=name;
+  input.value=value;
+  form.appendChild(input);
+}
+
+function sendToGoogleForm(data){
+  const form=document.createElement("form");
+  form.action=GOOGLE_FORM_ACTION;
+  form.method="POST";
+  form.target="hidden_iframe";
+  form.style.display="none";
+
+  addInput(form,ENTRY.pin,data.pin);
+  addInput(form,ENTRY.kodSekolah,data.kodSekolah);
+  addInput(form,ENTRY.nama,data.nama);
+  addInput(form,ENTRY.kelas,data.kelas);
+  addInput(form,ENTRY.score,data.score);
+  addInput(form,ENTRY.total,data.total);
+  addInput(form,ENTRY.percentage,data.percentage);
+  addInput(form,ENTRY.status,data.status);
+  addInput(form,ENTRY.vocaroo,data.vocaroo);
+  addInput(form,ENTRY.masa,data.masa);
+  addInput(form,ENTRY.unit,data.unit);
+  addInput(form,ENTRY.kodKemahiran,data.kodKemahiran);
+  addInput(form,ENTRY.namaKemahiran,data.namaKemahiran);
+
+  document.body.appendChild(form);
+  form.submit();
+  document.body.removeChild(form);
+}
+
+function submitResult(){
+  const data=getData();
+  if(!data)return;
+
+  lastData=data;
+  resendCount=0;
+  localStorage.setItem("BM_READING_BACKUP",JSON.stringify(data));
+
+  showMessage("Sedang menghantar markah...","warn");
+
+  try{
+    sendToGoogleForm(data);
+
+    setTimeout(function(){
+      showMessage("Markah telah dihantar. Sila semak dengan cikgu jika perlu.","ok");
+
+      document.getElementById("backupBtn").style.display="none";
+      document.getElementById("emergencyBtn").style.display="none";
+
+      setTimeout(function(){
+        document.getElementById("backupBtn").style.display="block";
+      },5000);
+
+    },2500);
+
+  }catch(e){
+    showMessage("Gagal dihantar. Sila klik Hantar Semula Markah.","bad");
+    document.getElementById("backupBtn").style.display="block";
   }
-});
+}
+
+function resendResult(){
+  if(!lastData){
+    const saved=localStorage.getItem("BM_READING_BACKUP");
+    if(saved) lastData=JSON.parse(saved);
+  }
+
+  if(!lastData){
+    showMessage("Tiada data backup dijumpai.","bad");
+    return;
+  }
+
+  resendCount++;
+
+  showMessage("Sedang hantar semula markah...","warn");
+
+  try{
+    sendToGoogleForm(lastData);
+
+    setTimeout(function(){
+      showMessage("Markah telah dihantar semula. Sila semak dengan cikgu.","ok");
+
+      if(resendCount>=2){
+        document.getElementById("emergencyBtn").style.display="block";
+      }
+    },2500);
+
+  }catch(e){
+    showMessage("Masih gagal. Sila guna Google Form Backup.","bad");
+    document.getElementById("emergencyBtn").style.display="block";
+  }
+}
+
+function openBackupForm(){
+  if(!lastData){
+    const saved=localStorage.getItem("BM_READING_BACKUP");
+    if(saved) lastData=JSON.parse(saved);
+  }
+
+  let url=GOOGLE_FORM_VIEW+"?usp=pp_url";
+
+  if(lastData){
+    url+="&"+ENTRY.pin+"="+encodeURIComponent(lastData.pin);
+    url+="&"+ENTRY.kodSekolah+"="+encodeURIComponent(lastData.kodSekolah);
+    url+="&"+ENTRY.nama+"="+encodeURIComponent(lastData.nama);
+    url+="&"+ENTRY.kelas+"="+encodeURIComponent(lastData.kelas);
+    url+="&"+ENTRY.score+"="+encodeURIComponent(lastData.score);
+    url+="&"+ENTRY.total+"="+encodeURIComponent(lastData.total);
+    url+="&"+ENTRY.percentage+"="+encodeURIComponent(lastData.percentage);
+    url+="&"+ENTRY.status+"="+encodeURIComponent(lastData.status);
+    url+="&"+ENTRY.vocaroo+"="+encodeURIComponent(lastData.vocaroo);
+    url+="&"+ENTRY.masa+"="+encodeURIComponent(lastData.masa);
+    url+="&"+ENTRY.unit+"="+encodeURIComponent(lastData.unit);
+    url+="&"+ENTRY.kodKemahiran+"="+encodeURIComponent(lastData.kodKemahiran);
+    url+="&"+ENTRY.namaKemahiran+"="+encodeURIComponent(lastData.namaKemahiran);
+  }
+
+  window.open(url,"_blank");
+}
 </script>
 
 </body>
