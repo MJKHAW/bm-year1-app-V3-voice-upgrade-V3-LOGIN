@@ -6,100 +6,225 @@
 
   <style>
     body {
-      font-family: Arial;
-      background: #f2f2f2;
+      font-family: Arial, sans-serif;
+      background: #f2f6ff;
       text-align: center;
-      padding: 40px;
+      padding: 30px;
+      margin: 0;
     }
 
     .box {
       background: white;
       padding: 25px;
-      border-radius: 15px;
+      border-radius: 18px;
       width: 90%;
-      max-width: 400px;
+      max-width: 420px;
       margin: auto;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
     }
 
-    h2 {
-      color: #333;
+    h1 {
+      color: #1f4e79;
+      font-size: 26px;
+    }
+
+    .subtitle {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 20px;
     }
 
     input {
       width: 90%;
-      padding: 12px;
-      margin: 10px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      font-size: 16px;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #bbb;
+      font-size: 20px;
+      text-align: center;
     }
 
     button {
-      padding: 12px 25px;
-      background: #4CAF50;
+      width: 92%;
+      padding: 14px;
+      background: #2e86de;
       color: white;
       border: none;
-      border-radius: 10px;
-      font-size: 18px;
+      border-radius: 12px;
+      font-size: 20px;
+      margin-top: 10px;
       cursor: pointer;
     }
 
     button:hover {
-      background: #45a049;
+      background: #1b5fa7;
+    }
+
+    .continue {
+      background: #28a745;
+    }
+
+    .continue:hover {
+      background: #1e7e34;
     }
 
     .error {
       color: red;
-      margin-top: 10px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .success {
+      color: green;
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #777;
+      margin-top: 20px;
     }
   </style>
 </head>
 
 <body>
 
-<div class="box">
-  <h2>📚 BM Learning App</h2>
+  <div class="box">
+    <h1>📚 BM Learning App</h1>
+    <div class="subtitle">SJKC Pin Hwa 1</div>
 
-  <input type="text" id="pin" placeholder="Masukkan PIN Murid" maxlength="4">
-  <br>
-  <input type="text" id="school" placeholder="Kod Sekolah (PH1)">
-  <br>
+    <input type="text" id="pin" placeholder="Masukkan PIN Murid" maxlength="4">
 
-  <button onclick="login()">Masuk</button>
+    <button onclick="checkPIN()">Semak PIN</button>
 
-  <div class="error" id="errorMsg"></div>
-</div>
+    <div id="result"></div>
+
+    <button id="continueBtn" class="continue" onclick="goToForm()" style="display:none;">
+      Teruskan ke Latihan
+    </button>
+
+    <div class="note">
+      Masukkan PIN murid. Sistem akan semak nama murid dahulu.
+    </div>
+  </div>
 
 <script>
+/*************************************************
+ * STUDENT LIST
+ *************************************************/
+var students = {
+  "1001": {name: "Hazel Tan Wei En", class: "1P"},
+  "1002": {name: "Lim Chen Yu", class: "1P"},
+  "1003": {name: "Clarissa Lim Yun Xi", class: "1P"},
+  "1004": {name: "Mc Kenzie Esper Lau", class: "1P"},
+  "1005": {name: "Gevin Chan", class: "1P"},
+  "1006": {name: "Jay Ng Peng Yu", class: "1P"},
+  "1007": {name: "Tan Sue Ning", class: "1P"},
+  "1008": {name: "Lim Yuan Cheng", class: "1P"},
+  "1009": {name: "Lim Jia Shuen", class: "1P"},
+  "1010": {name: "Yong Jia Ying", class: "1P"},
+  "1011": {name: "Tan Kah Wei Kristian", class: "1P"},
+  "1012": {name: "Emma Ang Jia Xin", class: "1P"},
+  "1013": {name: "Lim Qi Xuan", class: "1P"},
+  "1014": {name: "Toa Chen Hong", class: "1P"},
+  "1015": {name: "Landen Saw Shinrui", class: "1P"},
+  "1016": {name: "Cassandra Lim Yun Xin", class: "1P"},
+  "1017": {name: "Joelle Chua Kher Xin", class: "1P"},
+  "1018": {name: "Kee Wei Jie", class: "1P"},
+  "1019": {name: "Osmond Lee Long Zed", class: "1P"},
+  "1020": {name: "Tan Yee Wen", class: "1P"},
+  "1021": {name: "Low Zhi Yu", class: "1P"},
+  "1022": {name: "Ang Kai Xin", class: "1P"},
+  "1023": {name: "Jai Rudrashan Devendran", class: "1P"},
+  "1024": {name: "Chua Ee Chen", class: "1P"},
+  "1025": {name: "Andie Phua", class: "1P"}
+};
 
-function login() {
+/*************************************************
+ * SETTINGS
+ *************************************************/
+var SCHOOL_CODE = "PH1";
+
+var GOOGLE_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSclRTb7qu_zCWncXfr96BFU_BSXJDhiDwBFo8yq462Ge3uIHQ/viewform";
+
+var PIN_ENTRY_ID = "entry.778747532";
+var SCHOOL_ENTRY_ID = "entry.1805351743";
+
+var currentPIN = "";
+
+/*************************************************
+ * CHECK PIN
+ *************************************************/
+function checkPIN() {
   var pin = document.getElementById("pin").value.trim();
-  var school = document.getElementById("school").value.trim().toUpperCase();
+  var result = document.getElementById("result");
+  var continueBtn = document.getElementById("continueBtn");
 
-  // validation
+  result.innerHTML = "";
+  continueBtn.style.display = "none";
+  currentPIN = "";
+
+  if (pin === "") {
+    result.innerHTML = "<div class='error'>Sila masukkan PIN murid.</div>";
+    return;
+  }
+
   if (pin.length !== 4 || isNaN(pin)) {
-    document.getElementById("errorMsg").innerText = "PIN mesti 4 nombor!";
+    result.innerHTML = "<div class='error'>PIN mesti 4 nombor.</div>";
     return;
   }
 
-  if (school !== "PH1") {
-    document.getElementById("errorMsg").innerText = "Kod Sekolah salah!";
+  if (!students[pin]) {
+    result.innerHTML = "<div class='error'>PIN tidak dijumpai. Sila cuba lagi.</div>";
     return;
   }
 
-  // YOUR GOOGLE FORM LINK
-  var formURL = "https://docs.google.com/forms/d/e/1FAIpQLSclRTb7qu_zCWncXfr96BFU_BSXJDhiDwBFo8yq462Ge3uIHQ/viewform";
+  currentPIN = pin;
 
-  // AUTO FILL LINK
-  var finalURL = formURL +
-    "?entry.778747532=" + pin +
-    "&entry.1805351743=" + school;
+  result.innerHTML =
+    "<div class='success'>✅ Nama Murid:<br>" +
+    students[pin].name +
+    "<br>Kelas: " +
+    students[pin].class +
+    "</div>";
 
-  // redirect to form
+  continueBtn.style.display = "inline-block";
+}
+
+/*************************************************
+ * GO TO GOOGLE FORM
+ *************************************************/
+function goToForm() {
+  if (currentPIN === "") {
+    alert("Sila semak PIN dahulu.");
+    return;
+  }
+
+  var finalURL =
+    GOOGLE_FORM_URL +
+    "?" +
+    PIN_ENTRY_ID +
+    "=" +
+    encodeURIComponent(currentPIN) +
+    "&" +
+    SCHOOL_ENTRY_ID +
+    "=" +
+    encodeURIComponent(SCHOOL_CODE);
+
   window.location.href = finalURL;
 }
 
+/*************************************************
+ * PRESS ENTER TO CHECK
+ *************************************************/
+document.getElementById("pin").addEventListener("keypress", function(event) {
+  if (event.key === "Enter") {
+    checkPIN();
+  }
+});
 </script>
 
 </body>
