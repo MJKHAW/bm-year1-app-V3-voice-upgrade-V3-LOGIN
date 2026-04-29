@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BM Learning Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      margin: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 25px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>📚 BM Learning App</h2>
+
+  <input type="text" id="pin" placeholder="Masukkan PIN Murid" maxlength="4">
+  <br>
+  <input type="text" id="school" placeholder="Kod Sekolah (PH1)">
+  <br>
+
+  <button onclick="login()">Masuk</button>
+
+  <div class="error" id="errorMsg"></div>
+</div>
+
+<script>
+
+function login() {
+  var pin = document.getElementById("pin").value.trim();
+  var school = document.getElementById("school").value.trim().toUpperCase();
+
+  // validation
+  if (pin.length !== 4 || isNaN(pin)) {
+    document.getElementById("errorMsg").innerText = "PIN mesti 4 nombor!";
+    return;
+  }
+
+  if (school !== "PH1") {
+    document.getElementById("errorMsg").innerText = "Kod Sekolah salah!";
+    return;
+  }
+
+  // YOUR GOOGLE FORM LINK
+  var formURL = "https://docs.google.com/forms/d/e/1FAIpQLSclRTb7qu_zCWncXfr96BFU_BSXJDhiDwBFo8yq462Ge3uIHQ/viewform";
+
+  // AUTO FILL LINK
+  var finalURL = formURL +
+    "?entry.778747532=" + pin +
+    "&entry.1805351743=" + school;
+
+  // redirect to form
+  window.location.href = finalURL;
+}
+
+</script>
+
+</body>
+</html>
