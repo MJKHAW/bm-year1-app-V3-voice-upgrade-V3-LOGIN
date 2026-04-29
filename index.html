@@ -56,16 +56,8 @@
       cursor: pointer;
     }
 
-    button:hover {
-      background: #1b5fa7;
-    }
-
     .continue {
       background: #28a745;
-    }
-
-    .continue:hover {
-      background: #1e7e34;
     }
 
     .error {
@@ -91,29 +83,26 @@
 
 <body>
 
-  <div class="box">
-    <h1>📚 BM Learning App</h1>
-    <div class="subtitle">SJKC Pin Hwa 1</div>
+<div class="box">
+  <h1>📚 BM Learning App</h1>
+  <div class="subtitle">SJKC Pin Hwa 1</div>
 
-    <input type="text" id="pin" placeholder="Masukkan PIN Murid" maxlength="4">
+  <input type="text" id="pin" placeholder="Masukkan PIN Murid" maxlength="4">
 
-    <button onclick="checkPIN()">Semak PIN</button>
+  <button onclick="checkPIN()">Semak PIN</button>
 
-    <div id="result"></div>
+  <div id="result"></div>
 
-    <button id="continueBtn" class="continue" onclick="goToForm()" style="display:none;">
-      Teruskan ke Latihan
-    </button>
+  <button id="continueBtn" class="continue" onclick="goToForm()" style="display:none;">
+    Teruskan ke Latihan
+  </button>
 
-    <div class="note">
-      Masukkan PIN murid. Sistem akan semak nama murid dahulu.
-    </div>
+  <div class="note">
+    Masukkan PIN murid. Sistem akan semak nama murid dahulu.
   </div>
+</div>
 
 <script>
-/*************************************************
- * STUDENT LIST
- *************************************************/
 var students = {
   "1001": {name: "Hazel Tan Wei En", class: "1P"},
   "1002": {name: "Lim Chen Yu", class: "1P"},
@@ -142,9 +131,6 @@ var students = {
   "1025": {name: "Andie Phua", class: "1P"}
 };
 
-/*************************************************
- * SETTINGS
- *************************************************/
 var SCHOOL_CODE = "PH1";
 
 var GOOGLE_FORM_URL =
@@ -152,12 +138,11 @@ var GOOGLE_FORM_URL =
 
 var PIN_ENTRY_ID = "entry.778747532";
 var SCHOOL_ENTRY_ID = "entry.1805351743";
+var NAME_ENTRY_ID = "entry.1092728077";
+var CLASS_ENTRY_ID = "entry.1314632048";
 
 var currentPIN = "";
 
-/*************************************************
- * CHECK PIN
- *************************************************/
 function checkPIN() {
   var pin = document.getElementById("pin").value.trim();
   var result = document.getElementById("result");
@@ -178,7 +163,7 @@ function checkPIN() {
   }
 
   if (!students[pin]) {
-    result.innerHTML = "<div class='error'>PIN tidak dijumpai. Sila cuba lagi.</div>";
+    result.innerHTML = "<div class='error'>PIN tidak dijumpai.</div>";
     return;
   }
 
@@ -194,32 +179,19 @@ function checkPIN() {
   continueBtn.style.display = "inline-block";
 }
 
-/*************************************************
- * GO TO GOOGLE FORM
- *************************************************/
 function goToForm() {
-  if (currentPIN === "") {
-    alert("Sila semak PIN dahulu.");
-    return;
-  }
+  var student = students[currentPIN];
 
   var finalURL =
     GOOGLE_FORM_URL +
-    "?" +
-    PIN_ENTRY_ID +
-    "=" +
-    encodeURIComponent(currentPIN) +
-    "&" +
-    SCHOOL_ENTRY_ID +
-    "=" +
-    encodeURIComponent(SCHOOL_CODE);
+    "?" + PIN_ENTRY_ID + "=" + encodeURIComponent(currentPIN) +
+    "&" + SCHOOL_ENTRY_ID + "=" + encodeURIComponent(SCHOOL_CODE) +
+    "&" + NAME_ENTRY_ID + "=" + encodeURIComponent(student.name) +
+    "&" + CLASS_ENTRY_ID + "=" + encodeURIComponent(student.class);
 
   window.location.href = finalURL;
 }
 
-/*************************************************
- * PRESS ENTER TO CHECK
- *************************************************/
 document.getElementById("pin").addEventListener("keypress", function(event) {
   if (event.key === "Enter") {
     checkPIN();
